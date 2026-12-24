@@ -151,6 +151,7 @@ keymap.set("n", "<leader>ot", ':ObsidianTemplate<CR>', { desc = "Insert a templa
 keymap.set("n", "<leader>oi", function() require("core.images").paste_image_and_save() end, { desc = "Paste image from clipboard and save" })
 keymap.set("n", "<leader>oc", ':ObsidianToggleCheckbox<CR>', { desc = "Cycle through checkbox options" })
 keymap.set("n", "<leader>of", ':ObsidianSearch<CR>', { desc = "Search (or create) notes" })
+keymap.set("n", "<leader>or", ':write<CR>:ObsidianRename ', { desc = "Rename a note" })
 
 -- Open image under cursor in the Preview app (macOS)
 vim.keymap.set("n", "<leader>io", function()
