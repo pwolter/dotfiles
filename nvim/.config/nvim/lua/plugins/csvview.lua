@@ -21,6 +21,9 @@ return {
     local csvview = require('csvview')
     csvview.setup(opts)
     local function enable(buf)
+      -- Wrapping is on globally (core/options.lua); keep wide rows on one
+      -- screen line so columns stay aligned. Scroll sideways with zl/zh, zL/zH.
+      vim.opt_local.wrap = false
       if not csvview.is_enabled(buf) then
         csvview.enable(buf)
       end
