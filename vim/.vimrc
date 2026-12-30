@@ -105,8 +105,11 @@ if version >= 700
         au InsertEnter * hi StatusLine guifg=black guibg=green
         au InsertLeave * hi StatusLine guibg=black guifg=grey
 		if has("gui_macvim")
-			" MacVim
-		set guifont=MesloLGS-NF-Regular:h11
+			" MacVim: guifont takes the font's PostScript name. The brew cask
+			" font-meslo-lg-nerd-font installs "MesloLGSNF-Regular" (no hyphen
+			" between S and NF). A wrong name silently falls back to Menlo, which
+			" has no Nerd Font glyphs and turns airline's icons into boxes.
+			set guifont=MesloLGSNF-Regular:h11,MesloLGSNFM-Regular:h11
 		endif
     else
         au InsertEnter * hi StatusLine ctermfg=235 ctermbg=2
